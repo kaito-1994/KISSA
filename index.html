@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棋茶 チラシ v5</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Shippori+Mincho:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1814;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  /* A4固定サイズ */
+  .page {
+    width: 595px;
+    height: 842px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 背景SVG */
+  .bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  /* 下半分を暗くするグラデーション */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(10,8,4,0)    0%,
+      rgba(10,8,4,0)    35%,
+      rgba(10,8,4,0.55) 48%,
+      rgba(10,8,4,0.88) 58%,
+      rgba(8,6,3,0.97)  75%,
+      rgba(6,4,2,1)     100%
+    );
+  }
+
+  /* 全コンテンツはz-index:2以上 */
+
+  /* ==============================
+     上部エリア（明るいゾーン）
+     高さ固定：420px
+  ============================== */
+  .top-area {
+    position: relative;
+    z-index: 2;
+    height: 420px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ブランドヘッダー */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 28px 44px 0;
+  }
+
+  .brand-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e1a10;
+    letter-spacing: 0.55em;
+  }
+
+  .brand-sub {
+    font-size: 8px;
+    color: #5a5038;
+    letter-spacing: 0.3em;
+    margin-top: 4px;
+  }
+
+  .header-right {
+    font-size: 8px;
+    color: #5a5038;
+    letter-spacing: 0.28em;
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  /* 円エンブレム */
+  .emblem-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    flex-shrink: 0;
+  }
+
+  /* キャッチコピー */
+  .catch-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 44px;
+  }
+
+  .catch-text {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #1c1808;
+    letter-spacing: 0.15em;
+    line-height: 1.7;
+    text-align: center;
+    text-shadow:
+      0 0 60px rgba(248,232,140,1),
+      0 0 25px rgba(255,248,200,0.8),
+      0 1px 4px rgba(255,255,255,0.6);
+  }
+
+  /* ==============================
+     下部エリア（暗いゾーン）
+     残り422px
+  ============================== */
+  .bottom-area {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 48px 24px;
+  }
+
+  /* サービス名 */
+  .svc-ruby {
+    font-size: 9px;
+    color: #8a7848;
+    letter-spacing: 0.6em;
+    margin-bottom: 2px;
+    text-align: center;
+    font-family: 'Noto Serif JP', serif;
+  }
+
+  .svc-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: #ede0b0;
+    letter-spacing: 0.5em;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 18px;
+    text-shadow: 0 0 24px rgba(196,160,72,0.3);
+  }
+
+  /* 三つの特徴 */
+  .features {
+    width: 100%;
+    border-top: 1px solid rgba(180,148,64,0.2);
+    margin-bottom: 14px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(180,148,64,0.2);
+  }
+
+  .feat-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 11px;
+    color: #b89040;
+    min-width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .feat-tag {
+    font-size: 7px;
+    color: #b89040;
+    border: 1px solid rgba(184,144,64,0.5);
+    padding: 1px 5px;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .feat-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e4d49a;
+    letter-spacing: 0.1em;
+    flex: 1;
+  }
+
+  .feat-desc {
+    font-size: 9px;
+    color: #6a5a38;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ベネフィット */
+  .benefit {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 11.5px;
+    color: #b8a870;
+    letter-spacing: 0.22em;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  /* 区切り線 */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(180,148,64,0.4), transparent);
+    margin-bottom: 12px;
+  }
+
+  /* 詳細情報 */
+  .info-table {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    margin-bottom: 12px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .info-label {
+    font-size: 7px;
+    color: #5a4c2e;
+    letter-spacing: 0.2em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .info-val {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 11px;
+    color: #b8a860;
+    letter-spacing: 0.08em;
+  }
+
+  /* タグ */
+  .tags {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .tag {
+    font-size: 7.5px;
+    color: #988030;
+    border: 1px solid rgba(152,128,48,0.4);
+    padding: 2px 8px;
+    letter-spacing: 0.15em;
+  }
+
+  /* 問合せ */
+  .contact {
+    font-size: 8.5px;
+    color: #4a3e22;
+    letter-spacing: 0.22em;
+    text-align: center;
+  }
+
+  /* 縦書き装飾 */
+  .side-text {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 8px;
+    color: rgba(180,148,64,0.35);
+    letter-spacing: 0.5em;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 大観「明暗」背景 -->
+  <svg class="bg" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="sky" cx="50%" cy="25%" r="65%">
+        <stop offset="0%"   stop-color="#e6e0ce"/>
+        <stop offset="40%"  stop-color="#ccc4aa"/>
+        <stop offset="80%"  stop-color="#a69e86"/>
+        <stop offset="100%" stop-color="#867666"/>
+      </radialGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="#fff8cc"/>
+        <stop offset="20%"  stop-color="#f8e874" stop-opacity="0.95"/>
+        <stop offset="50%"  stop-color="#daba44" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#c09020" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="f1"><feGaussianBlur stdDeviation="15"/></filter>
+      <filter id="f2"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="f3"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="f4"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+
+    <!-- 空 -->
+    <rect width="595" height="842" fill="url(#sky)"/>
+    <ellipse cx="297" cy="40" rx="360" ry="180" fill="#ddd6c4" opacity="0.5" filter="url(#f1)"/>
+
+    <!-- 太陽 -->
+    <circle cx="310" cy="210" r="200" fill="url(#sun)" opacity="0.4" filter="url(#f1)"/>
+    <circle cx="310" cy="210" r="120" fill="#e6c440" opacity="0.25" filter="url(#f2)"/>
+    <circle cx="310" cy="210" r="55"  fill="#eed460" opacity="0.92"/>
+    <circle cx="305" cy="205" r="35"  fill="#f8e684" opacity="0.88"/>
+    <circle cx="300" cy="200" r="18"  fill="#fff6c0" opacity="0.90"/>
+
+    <!-- 霞 -->
+    <ellipse cx="150" cy="180" rx="170" ry="18" fill="#c6be a6" opacity="0.24" filter="url(#f2)"/>
+    <ellipse cx="420" cy="168" rx="144" ry="14" fill="#beb694" opacity="0.19" filter="url(#f2)"/>
+
+    <!-- 山並み1 -->
+    <path d="M0 285 Q80 248 160 260 Q220 268 310 210 Q395 158 474 252 Q534 278 595 260 L595 322 L0 322Z"
+          fill="#685646" opacity="0.68" filter="url(#f3)"/>
+    <path d="M0 294 Q86 258 166 270 Q224 278 310 222 Q392 168 472 260 Q532 286 595 268 L595 330 L0 330Z"
+          fill="#584636" opacity="0.54" filter="url(#f3)"/>
+
+    <!-- 山並み2 -->
+    <path d="M0 314 Q62 292 124 300 Q188 308 252 296 Q314 284 374 300 Q436 314 500 298 Q548 288 595 292 L595 348 L0 348Z"
+          fill="#483a2a" opacity="0.78"/>
+    <path d="M0 324 Q68 304 134 312 Q196 320 258 306 Q318 294 378 308 Q440 322 504 306 L595 300 L595 356 L0 356Z"
+          fill="#3c2e1e" opacity="0.66" filter="url(#f4)"/>
+
+    <!-- 山並み3 -->
+    <path d="M0 342 Q55 324 108 332 Q168 340 228 328 Q284 318 338 330 Q394 342 450 328 Q492 318 595 324 L595 368 L0 368Z"
+          fill="#322616" opacity="0.84"/>
+
+    <!-- 金帯1 -->
+    <path d="M0 362 Q58 350 114 357 Q170 364 228 352 Q282 341 336 354 Q390 365 444 352 Q485 343 595 348 L595 380 L0 380Z"
+          fill="#ae8636" opacity="0.48" filter="url(#f4)"/>
+
+    <!-- 深層 -->
+    <path d="M0 378 Q48 364 98 372 Q154 380 208 368 Q260 356 312 370 Q364 382 418 368 Q458 358 595 364 L595 410 L0 410Z"
+          fill="#261c0c" opacity="0.90"/>
+    <path d="M0 394 Q56 380 111 388 Q166 396 221 384 Q272 372 324 384 Q376 396 428 382 L595 378 L595 422 L0 422Z"
+          fill="#1c1206" opacity="0.86" filter="url(#f4)"/>
+
+    <!-- 金帯2 -->
+    <path d="M0 410 Q52 398 104 405 Q158 412 214 400 Q266 389 319 401 Q371 412 424 399 L595 394 L595 422 L0 422Z"
+          fill="#966e1e" opacity="0.35" filter="url(#f4)"/>
+
+    <!-- 最暗部 -->
+    <path d="M0 420 Q46 408 96 416 Q150 424 204 411 Q256 400 309 412 Q360 424 412 410 L595 404 L595 842 L0 842Z"
+          fill="#120a02" opacity="0.97"/>
+    <rect x="0" y="448" width="595" height="394" fill="#080402"/>
+  </svg>
+
+  <!-- 暗化オーバーレイ -->
+  <div class="overlay"></div>
+
+  <!-- 縦書き装飾 -->
+  <div class="side-text">理知と蒙昧</div>
+
+  <!-- ==============================
+       上部エリア
+  ============================== -->
+  <div class="top-area">
+
+    <div class="header">
+      <div>
+        <div class="brand-name">棋　茶</div>
+        <div class="brand-sub">KISSA</div>
+      </div>
+      <div class="header-right">
+        和の知的美術<br>盛岡
+      </div>
+    </div>
+
+    <div class="emblem-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130">
+        <circle cx="65" cy="65" r="62" fill="none" stroke="#181006" stroke-width="6"/>
+        <circle cx="65" cy="65" r="57" fill="none" stroke="#c4a038" stroke-width="1"/>
+        <circle cx="65" cy="65" r="55" fill="rgba(14,10,4,0.32)"/>
+        <text x="65" y="54" text-anchor="middle"
+              font-family="'Shippori Mincho', serif"
+              font-size="22" font-weight="800"
+              fill="#eedd9a" letter-spacing="8">棋茶</text>
+        <text x="65" y="71" text-anchor="middle"
+              font-family="'Noto Serif JP', serif"
+              font-size="8" fill="#eedd9a" letter-spacing="3">きっさ</text>
+        <line x1="26" y1="80" x2="104" y2="80"
+              stroke="#eedd9a" stroke-width="0.5" opacity="0.7"/>
+        <text x="65" y="93" text-anchor="middle"
+              font-family="'Noto Serif JP', serif"
+              font-size="7" fill="#eedd9a" letter-spacing="1.5">和の知的美術</text>
+      </svg>
+    </div>
+
+    <div class="catch-wrap">
+      <div class="catch-text">
+        和の知的美術のある生活。
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==============================
+       下部エリア
+  ============================== -->
+  <div class="bottom-area">
+
+    <div class="svc-ruby">き　っ　さ</div>
+    <div class="svc-name">棋　茶</div>
+
+    <div class="features">
+      <div class="feature">
+        <span class="feat-num">一</span>
+        <span class="feat-tag">蒙昧</span>
+        <span class="feat-title">お茶と和菓子で、心を整える</span>
+        <span class="feat-desc">一服の静けさ</span>
+      </div>
+      <div class="feature">
+        <span class="feat-num">二</span>
+        <span class="feat-tag">理知</span>
+        <span class="feat-title">詰将棋で、頭が没頭する</span>
+        <span class="feat-desc">盤面を解く知の美術</span>
+      </div>
+      <div class="feature">
+        <span class="feat-num">三</span>
+        <span class="feat-tag">美</span>
+        <span class="feat-title">駒と茶碗の美しさに、出会う</span>
+        <span class="feat-desc">将棋は知的美術である</span>
+      </div>
+    </div>
+
+    <div class="benefit">あなたの生活に、和の知的美術を。</div>
+
+    <div class="divider"></div>
+
+    <div class="info-table">
+      <div class="info-row">
+        <span class="info-label">場　所</span>
+        <span class="info-val">アイーナ<br>（茶室）</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">頻　度</span>
+        <span class="info-val">毎週土曜日・午前</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">定　員</span>
+        <span class="info-val">10名程度</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">月　謝</span>
+        <span class="info-val">5,000円</span>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag">経験不要</span>
+      <span class="tag">少人数制</span>
+      <span class="tag">盛岡発</span>
+    </div>
+
+    <div class="contact">Instagram @kicha_morioka</div>
+
+  </div>
+
+</div>
+</body>
+</html>
